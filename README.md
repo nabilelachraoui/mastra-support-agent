@@ -1,58 +1,29 @@
-# mastra-setup
+# Mastra support agent
 
-Welcome to your new [Mastra](https://mastra.ai) project! We're excited to see what you build.
+I rebuilt my support agent in Mastra and TypeScript. The Python version lives in my other repos, this one is me learning the TypeScript stack properly.
 
-This starter provides you with a general-purpose Mastra agent that can research current information, manage multi-step tasks, work with local files, run approved shell commands, and create recurring schedules.
+The agent answers IT support questions from a small set of sample tickets and knowledge base articles. It searches first, answers only from what it finds, and cites the ticket or article it used. If the search finds nothing, it says so instead of guessing.
 
-## Features
+## How it works
 
-- A local `workspace/` for files and command execution (created under `src/mastra/public/workspace/` when running `mastra dev`)
-- Approval gates for file changes, deletions, and shell commands
-- Conversation memory, generated thread titles, and task tracking
-- Built-in web search and direct web page fetching
-- Recurring schedules that persist across restarts
-- Local libSQL storage and DuckDB observability, with optional Turso storage
-- A bundled Mastra skill that helps coding agents use current Mastra APIs
+- `src/mastra/agents/support-agent.ts` is the agent. Instructions, model, tools and memory in one place.
+- `src/mastra/tools/support-tools.ts` has two tools: search the tickets and articles, and fetch one ticket by id. Both have typed schemas with zod.
+- `src/mastra/data/support-data.ts` is the sample data, six tickets and four articles, the same set I use in my Python projects so I can compare behavior across stacks.
+- Memory is on, so the agent remembers earlier turns in a thread.
 
-## Get started
+The model is DeepSeek through the Mastra model router. It is cheap enough that I can test all day for cents.
 
-Set your `OPENAI_API_KEY` in `.env` or in your environment, then run:
+## Run it
 
-```shell
-npm run dev
-```
+You need Node 22 or newer and a DeepSeek API key.
 
-Open [http://localhost:4111](http://localhost:4111) in your browser to access [Mastra Studio](https://mastra.ai/docs/studio/overview).
+1. Clone the repo and install: `npm install`
+2. Copy `.env.example` to `.env` and set `DEEPSEEK_API_KEY`
+3. Start it: `npm run dev`
+4. Open Studio at http://localhost:4111, pick Support Agent, and ask: "My VPN drops every time my laptop switches Wi-Fi access points. What do I do?"
 
-Select **Agent** in Mastra Studio and try one of these prompts:
+A good answer cites ticket INC-1042 and the VPN article, and mentions restarting the client, re-authenticating with MFA, and the roaming bug in versions older than 5.4.
 
-- `Get the weather forecast for Austin this weekend.`
-- `Create a landing page for a Japanese sakura festival.`
-- `Check the SPCX stock price now, then check it every minute.`
+## What I learned
 
-The agent asks for approval before it changes files or runs commands. When it creates a schedule, it returns an ID that you can use to pause the schedule.
-
-## Workspace safety
-
-The local filesystem tools stay inside the `workspace/` directory, which resolves relative to the server's working directory (`src/mastra/public/workspace/` during `mastra dev`). Shell commands start in that directory, but `LocalSandbox` does not provide operating-system isolation by default. Review command approvals carefully, and do not expose this template through an unauthenticated public server.
-
-## Storage
-
-The default `file:./mastra.db` database stores agent memory, tasks, and schedules locally. To use Turso, set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` in `.env`.
-
-Recurring schedules continue to use model tokens until you pause them. Ask the agent to pause a schedule with the ID returned by `start_schedule`.
-
-## Making it yours
-
-- Edit `src/mastra/agents/agent.ts` to change the model, instructions, memory, workspace, or approval policy.
-- Edit `src/mastra/tools/` to customize scheduling.
-- Edit `src/mastra/index.ts` to change storage and observability.
-- Add files or reusable skills under `src/mastra/public/workspace/` for the agent to use during `mastra dev`.
-
-## Learn more
-
-To learn more about Mastra, visit our [documentation](https://mastra.ai/docs/). If you're new to AI agents, check out our [YouTube videos](https://youtube.com/@mastra-ai). You can also join our [Discord](https://discord.gg/mastra-ai) community to get help and share your projects.
-
-## Deploy to the Mastra platform
-
-The [Mastra platform](https://projects.mastra.ai) provides two products for deploying and managing AI applications built with the Mastra framework. Learn more in the [Mastra platform documentation](https://mastra.ai/docs/mastra-platform/overview).
+Coming from LangGraph, the biggest difference is how much Mastra gives you out of the box: Studio to test in, memory, observability, typed tools. The agent pattern itself is familiar. The discipline is the same too, search before answering, cite sources, admit when you do not know.
