@@ -27,3 +27,10 @@ A good answer cites ticket INC-1042 and the VPN article, and mentions restarting
 ## What I learned
 
 Coming from LangGraph, the biggest difference is how much Mastra gives you out of the box: Studio to test in, memory, observability, typed tools. The agent pattern itself is familiar. The discipline is the same too, search before answering, cite sources, admit when you do not know.
+## Approval workflow
+
+I also rebuilt my human in the loop pattern here. The approval workflow retrieves sources in code, a draft agent writes the reply, a checker agent verifies every claim against the sources, then the workflow suspends until a human approves, edits or rejects. The decision is logged to decisions.jsonl.
+
+First real run: the checker caught the draft telling the user to add details to an existing ticket when the article actually says raise a new one. Small difference, exactly the kind of thing that should not go out unchecked. I edited it, approved the edit, and the workflow finished.
+
+Run it in Studio under Workflows, approval-workflow, with a ticket id and a question.

@@ -10,13 +10,16 @@ import {
 } from '@mastra/observability';
 import { agent } from './agents/agent';
 import { supportAgent } from './agents/support-agent';
+import { checkerAgent, draftAgent } from './agents/approval-agents';
+import { approvalWorkflow } from './workflows/approval-workflow';
 import { startScheduleTool, stopScheduleTool } from './tools/schedule-tools';
 
 export const mastra = new Mastra({
   bundler: {
     externals: ['@duckdb/node-bindings'],
   },
-  agents: { agent, supportAgent },
+  agents: { agent, supportAgent, draftAgent, checkerAgent },
+  workflows: { approvalWorkflow },
   tools: { startScheduleTool, stopScheduleTool },
   storage: new MastraCompositeStore({
     id: 'composite-storage',
