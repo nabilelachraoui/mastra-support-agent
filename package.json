@@ -22,11 +22,14 @@
     "@mastra/libsql": "1.34.0",
     "@mastra/memory": "1.44.0",
     "@mastra/observability": "1.25.1",
+    "pg": "^8.23.1",
     "zod": "^4.5.0"
   },
   "devDependencies": {
     "@types/node": "latest",
+    "@types/pg": "^8.23.1",
     "mastra": "1.43.0",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3"
   }
 }

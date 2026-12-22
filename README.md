@@ -34,3 +34,11 @@ I also rebuilt my human in the loop pattern here. The approval workflow retrieve
 First real run: the checker caught the draft telling the user to add details to an existing ticket when the article actually says raise a new one. Small difference, exactly the kind of thing that should not go out unchecked. I edited it, approved the edit, and the workflow finished.
 
 Run it in Studio under Workflows, approval-workflow, with a ticket id and a question.
+
+## RAG on pgvector
+
+Retrieval is real RAG now. Postgres with pgvector runs in Docker (docker compose up -d), the seed script loads the tickets and articles with embeddings from Ollama (nomic-embed-text, local and free), and the search tool does hybrid search: vector similarity plus keyword rank, combined in SQL.
+
+Access control lives in the SQL WHERE clause, not in a prompt. One ticket is marked internal. As a public user the agent searched four times for it, never got it back, and said plainly it did not know. The model cannot see data it is not allowed to use.
+
+Setup: docker compose up -d, then npx tsx src/mastra/rag/seed.ts, then ask the RAG Agent in Studio.
