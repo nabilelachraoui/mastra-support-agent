@@ -14,13 +14,14 @@ import { checkerAgent, draftAgent } from './agents/approval-agents';
 import { approvalWorkflow } from './workflows/approval-workflow';
 import { ragAgent } from './agents/rag-agent';
 import { coachAgent } from './agents/coach-agent';
+import { multiuserCoach } from './agents/multiuser-coach';
 import { startScheduleTool, stopScheduleTool } from './tools/schedule-tools';
 
 export const mastra = new Mastra({
   bundler: {
     externals: ['@duckdb/node-bindings', 'pg'],
   },
-  agents: { agent, supportAgent, draftAgent, checkerAgent, ragAgent, coachAgent },
+  agents: { agent, supportAgent, draftAgent, checkerAgent, ragAgent, coachAgent, multiuserCoach },
   workflows: { approvalWorkflow },
   tools: { startScheduleTool, stopScheduleTool },
   storage: new MastraCompositeStore({
