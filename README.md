@@ -58,3 +58,5 @@ Cost and observability: every coach conversation logs tokens, latency, escalatio
 Multi-user coach: commitments live in Postgres filtered by user_id in SQL. Alice saved a Friday commitment, Bob in a fresh thread asked for his and got none of hers. One leader's goals never leak into another's session, by query design, not by prompt.
 
 Knowledge graph agent: nodes and edges in Postgres from the tickets and articles, traversal up to two hops. Vector search finds similar text, the graph answers relationship questions with the chain: INC-1042 reports VPN roaming drop, caused by client older than 5.4, fixed by restart and MFA, affects remote workers. Seed with npx tsx --env-file=.env src/mastra/graph/seed-graph.ts.
+
+Retrieval evals: eight cases naming the document that must come back, recall@4 and MRR measured separately from answer quality. Hybrid search scored recall@4 8/8, MRR 0.875. A rerank boosting exact keyword matches in titles moved MRR to 0.938, printer article rank 2 to rank 1. Run npx tsx --env-file=.env src/mastra/evals/retrieval-evals.ts.
