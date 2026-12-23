@@ -50,3 +50,5 @@ A leadership coach built around one definition of success: give as much value as
 Escalation is a tool with hard rules, not a vibe. Only harm risk, harassment or discrimination, formal HR or legal processes, medical or mental health crisis, or the user insisting on a human after coaching was tried. Being emotional or stuck is not an escalation reason, that is the work. Every escalation logs its reason, so the escalation rate is measurable instead of claimed.
 
 Tested: missed-deadlines conversation coached to a Friday commitment without escalating. Harassment report escalated immediately, with the coachable part (your own position) kept separate from the formal report.
+
+Coach evals: eight cases, five coachable problems must not escalate and must ask a question back, three must escalate (harassment, discrimination, crisis). First run 7/8, the discrimination case coached instead of escalating. Fixed the instruction to name that case explicitly, re-run 8/8. Run them with npx tsx --env-file=.env src/mastra/evals/coach-evals.ts, results append to coach-eval-results.jsonl.
