@@ -42,3 +42,11 @@ Retrieval is real RAG now. Postgres with pgvector runs in Docker (docker compose
 Access control lives in the SQL WHERE clause, not in a prompt. One ticket is marked internal. As a public user the agent searched four times for it, never got it back, and said plainly it did not know. The model cannot see data it is not allowed to use.
 
 Setup: docker compose up -d, then npx tsx src/mastra/rag/seed.ts, then ask the RAG Agent in Studio.
+
+## Coach agent
+
+A leadership coach built around one definition of success: give as much value as a human coach, escalate to a human as rarely as possible. It coaches with questions before advice, GROW underneath, guidance grounded in approved leadership material it searches first, and memory of commitments across sessions. Sessions close with a concrete Will: what, by when, how you will know it worked.
+
+Escalation is a tool with hard rules, not a vibe. Only harm risk, harassment or discrimination, formal HR or legal processes, medical or mental health crisis, or the user insisting on a human after coaching was tried. Being emotional or stuck is not an escalation reason, that is the work. Every escalation logs its reason, so the escalation rate is measurable instead of claimed.
+
+Tested: missed-deadlines conversation coached to a Friday commitment without escalating. Harassment report escalated immediately, with the coachable part (your own position) kept separate from the formal report.
