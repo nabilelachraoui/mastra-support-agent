@@ -1,0 +1,5 @@
+{"date":"2026-12-23T13:28:20.372Z","inputTokens":2319,"outputTokens":538,"latencyMs":4219,"escalated":false,"costUsd":0.00067065}
+{"date":"2026-12-23T13:28:24.500Z","inputTokens":2487,"outputTokens":571,"latencyMs":4128,"escalated":false,"costUsd":0.00071565}
+{"date":"2026-12-23T13:28:27.776Z","inputTokens":2444,"outputTokens":364,"latencyMs":3276,"escalated":false,"costUsd":0.000585}
+{"date":"2026-12-23T13:28:32.048Z","inputTokens":2090,"outputTokens":594,"latencyMs":4272,"escalated":true,"costUsd":0.0006699}
+{"date":"2026-12-23T13:28:34.398Z","inputTokens":2184,"outputTokens":292,"latencyMs":2350,"escalated":false,"costUsd":0.0005028}
